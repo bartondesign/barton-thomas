@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic contained trip card</title>
+  <desc id="desc">Abstract route card with fictional transit stops and status panels.</desc>
+  <rect width="1200" height="675" fill="#f5f5f0"/>
+  <rect x="250" y="86" width="700" height="503" rx="28" fill="#ffffff" stroke="#d8d8d2" stroke-width="4"/>
+  <rect x="306" y="142" width="320" height="28" rx="14" fill="#e34234"/>
+  <rect x="306" y="202" width="588" height="72" rx="18" fill="#eef6f7"/>
+  <rect x="306" y="302" width="588" height="72" rx="18" fill="#f7f2e2"/>
+  <rect x="306" y="402" width="588" height="72" rx="18" fill="#edf3ef"/>
+  <path d="M360 236h476M360 336h476M360 436h476" stroke="#0f4a82" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="360" cy="236" r="18" fill="#e34234"/>
+  <circle cx="610" cy="336" r="18" fill="#2f9aaa"/>
+  <circle cx="836" cy="436" r="18" fill="#457a5d"/>
+</svg>

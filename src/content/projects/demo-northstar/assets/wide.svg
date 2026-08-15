@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic wide route planning surface</title>
+  <desc id="desc">Abstract wide interface with trip planning columns and route lines.</desc>
+  <rect width="1600" height="900" fill="#fafaf7"/>
+  <rect x="86" y="96" width="420" height="708" rx="24" fill="#ffffff" stroke="#d8d8d2" stroke-width="4"/>
+  <rect x="562" y="96" width="952" height="708" rx="24" fill="#edf6f7" stroke="#d8d8d2" stroke-width="4"/>
+  <rect x="144" y="168" width="250" height="24" rx="12" fill="#e34234"/>
+  <rect x="144" y="246" width="304" height="52" rx="14" fill="#f5f5f0"/>
+  <rect x="144" y="326" width="304" height="52" rx="14" fill="#f5f5f0"/>
+  <rect x="144" y="406" width="304" height="52" rx="14" fill="#f5f5f0"/>
+  <path d="M672 664C778 498 866 392 990 412c144 24 190-112 356-218" fill="none" stroke="#0f4a82" stroke-width="16" stroke-linecap="round"/>
+  <path d="M690 236c136 94 246 150 382 126 132-24 220 26 306 116" fill="none" stroke="#e34234" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+  <circle cx="672" cy="664" r="26" fill="#0f4a82"/>
+  <circle cx="990" cy="412" r="26" fill="#2f9aaa"/>
+  <circle cx="1346" cy="194" r="26" fill="#e34234"/>
+</svg>

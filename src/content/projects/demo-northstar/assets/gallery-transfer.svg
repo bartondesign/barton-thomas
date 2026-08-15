@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic transfer guidance tile</title>
+  <desc id="desc">Abstract transfer guidance diagram for a fictional trip.</desc>
+  <rect width="700" height="700" fill="#eef6f7"/>
+  <path d="M174 220h188c76 0 100 72 164 72h44" fill="none" stroke="#0f4a82" stroke-width="20" stroke-linecap="round"/>
+  <path d="M174 474h188c76 0 100-72 164-72h44" fill="none" stroke="#2f9aaa" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="174" cy="220" r="26" fill="#0f4a82"/>
+  <circle cx="570" cy="292" r="26" fill="#e34234"/>
+  <circle cx="174" cy="474" r="26" fill="#2f9aaa"/>
+  <circle cx="570" cy="402" r="26" fill="#457a5d"/>
+</svg>

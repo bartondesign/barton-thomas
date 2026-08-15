@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic planning state</title>
+  <desc id="desc">Abstract planning card with fictional route choices.</desc>
+  <rect width="900" height="675" fill="#eef6f7"/>
+  <rect x="110" y="82" width="680" height="512" rx="28" fill="#ffffff" stroke="#d8d8d2" stroke-width="4"/>
+  <rect x="164" y="142" width="274" height="28" rx="14" fill="#2f9aaa"/>
+  <rect x="164" y="224" width="572" height="82" rx="18" fill="#f5f5f0"/>
+  <rect x="164" y="342" width="572" height="82" rx="18" fill="#f5f5f0"/>
+  <rect x="164" y="460" width="572" height="82" rx="18" fill="#f5f5f0"/>
+</svg>

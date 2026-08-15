@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1013" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic full system map</title>
+  <desc id="desc">Abstract transit network map with multiple fictional mobility routes.</desc>
+  <rect width="1800" height="1013" fill="#111111"/>
+  <g fill="none" stroke-linecap="round" stroke-width="18">
+    <path d="M152 762C338 560 472 482 652 520s290 158 502 96 294-278 494-320" stroke="#e34234"/>
+    <path d="M238 232c190 104 308 226 530 210s334-146 504-126 244 150 364 296" stroke="#2f9aaa"/>
+    <path d="M170 498h324c172 0 240-190 422-190h730" stroke="#f0bd4d"/>
+    <path d="M388 842c120-180 250-244 392-200s212 172 374 156 238-136 362-252" stroke="#70a17f"/>
+  </g>
+  <g fill="#fafaf7">
+    <circle cx="152" cy="762" r="22"/><circle cx="652" cy="520" r="22"/><circle cx="1154" cy="616" r="22"/><circle cx="1648" cy="296" r="22"/>
+    <circle cx="238" cy="232" r="22"/><circle cx="768" cy="442" r="22"/><circle cx="1272" cy="316" r="22"/><circle cx="1636" cy="612" r="22"/>
+    <circle cx="494" cy="498" r="22"/><circle cx="916" cy="308" r="22"/><circle cx="1646" cy="308" r="22"/>
+  </g>
+</svg>

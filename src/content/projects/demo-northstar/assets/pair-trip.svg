@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic active trip state</title>
+  <desc id="desc">Abstract active trip interface with current stop and next transfer.</desc>
+  <rect width="900" height="675" fill="#edf3ef"/>
+  <rect x="148" y="72" width="604" height="532" rx="30" fill="#ffffff" stroke="#d8d8d2" stroke-width="4"/>
+  <path d="M260 506V176" stroke="#457a5d" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="260" cy="176" r="24" fill="#457a5d"/>
+  <circle cx="260" cy="326" r="24" fill="#e34234"/>
+  <circle cx="260" cy="506" r="24" fill="#2f9aaa"/>
+  <rect x="338" y="150" width="268" height="38" rx="19" fill="#f5f5f0"/>
+  <rect x="338" y="300" width="364" height="52" rx="20" fill="#f7f2e2"/>
+  <rect x="338" y="482" width="286" height="38" rx="19" fill="#f5f5f0"/>
+</svg>

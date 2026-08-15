@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic fare confirmation tile</title>
+  <desc id="desc">Abstract fare confirmation card for a fictional ticketing state.</desc>
+  <rect width="700" height="700" fill="#f7f2e2"/>
+  <rect x="168" y="130" width="364" height="440" rx="34" fill="#ffffff" stroke="#d8d8d2" stroke-width="4"/>
+  <rect x="222" y="210" width="256" height="44" rx="22" fill="#f0bd4d"/>
+  <path d="M250 364l66 66 144-154" fill="none" stroke="#457a5d" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

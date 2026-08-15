@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic route status tile</title>
+  <desc id="desc">Abstract status tile for a fictional route.</desc>
+  <rect width="700" height="700" fill="#f5f5f0"/>
+  <circle cx="350" cy="262" r="120" fill="#e34234" opacity=".14"/>
+  <path d="M250 262h200" stroke="#e34234" stroke-width="22" stroke-linecap="round"/>
+  <rect x="160" y="454" width="380" height="36" rx="18" fill="#111111"/>
+</svg>

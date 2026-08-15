@@ -1,0 +1,119 @@
+---
+title: Northstar
+company: Northstar Mobility
+summary: A fictional urban mobility platform designed to unify route planning, ticketing, live transit information, and trip status into one coherent experience.
+year: "2026"
+role: Product Design
+disciplines:
+  - Product Design
+  - Design Systems
+  - Interaction Design
+featured: false
+theme: light
+accent: "#E34234"
+---
+
+import ProjectHero from '../../../components/cms/ProjectHero.astro';
+import TextBlock from '../../../components/cms/TextBlock.astro';
+import ImageBlock from '../../../components/cms/ImageBlock.astro';
+import ImagePair from '../../../components/cms/ImagePair.astro';
+import Gallery from '../../../components/cms/Gallery.astro';
+import VideoBlock from '../../../components/cms/VideoBlock.astro';
+import QuoteBlock from '../../../components/cms/QuoteBlock.astro';
+import Spacer from '../../../components/cms/Spacer.astro';
+
+import containedImage from './assets/contained.svg?url';
+import wideImage from './assets/wide.svg?url';
+import fullImage from './assets/full.svg?url';
+import pairPlanningImage from './assets/pair-planning.svg?url';
+import pairTripImage from './assets/pair-trip.svg?url';
+import galleryStatusImage from './assets/gallery-status.svg?url';
+import galleryFareImage from './assets/gallery-fare.svg?url';
+import galleryTransferImage from './assets/gallery-transfer.svg?url';
+
+<ProjectHero
+  title={frontmatter.title}
+  company={frontmatter.company}
+  summary={frontmatter.summary}
+  year={frontmatter.year}
+  role={frontmatter.role}
+  disciplines={frontmatter.disciplines}
+/>
+
+<TextBlock size="large">
+  Northstar is a synthetic case study for testing the portfolio publishing system. It describes a fictional urban mobility platform where route planning, ticketing, service alerts, and active trip status share one clear information hierarchy.
+</TextBlock>
+
+<TextBlock>
+  The demo assumes riders often move between separate maps, fare tools, and live-status screens. Northstar uses qualitative fixture copy to test how a case study can move from problem framing into reusable content blocks without implying that this was real client work.
+</TextBlock>
+
+<ImageBlock
+  src={containedImage}
+  layout="contained"
+  alt="Synthetic contained trip card for the fictional Northstar mobility demo"
+  caption="Contained image: a compact trip card and nearby route options."
+/>
+
+<ImageBlock
+  src={wideImage}
+  layout="wide"
+  alt="Synthetic wide route planning surface for the fictional Northstar mobility demo"
+  caption="Wide image: route planning with transfer and delay states."
+/>
+
+<ImageBlock
+  src={fullImage}
+  layout="full"
+  alt="Synthetic full-width transit system map for the fictional Northstar mobility demo"
+  caption="Full image: an abstract system map for comparing multiple transit modes."
+/>
+
+<ImagePair
+  left={{
+    src: pairPlanningImage,
+    alt: 'Synthetic planning state for the fictional Northstar demo',
+    caption: 'Planning state with route options grouped by trip intent.',
+  }}
+  right={{
+    src: pairTripImage,
+    alt: 'Synthetic active trip state for the fictional Northstar demo',
+    caption: 'Active trip state with current stop and transfer guidance.',
+  }}
+/>
+
+<Gallery
+  images={[
+    {
+      src: galleryStatusImage,
+      alt: 'Synthetic route status tile for the fictional Northstar demo',
+      caption: 'Route status pattern.',
+    },
+    {
+      src: galleryFareImage,
+      alt: 'Synthetic fare confirmation tile for the fictional Northstar demo',
+      caption: 'Fare confirmation pattern.',
+    },
+    {
+      src: galleryTransferImage,
+      alt: 'Synthetic transfer guidance tile for the fictional Northstar demo',
+      caption: 'Transfer guidance pattern.',
+    },
+  ]}
+/>
+
+<VideoBlock
+  title="Northstar trip-status transition"
+  caption="Video block placeholder: a fictional trip-status transition would sit here."
+/>
+
+<QuoteBlock
+  quote="A clear trip state matters more than a dense screen full of transit data."
+  cite="Fictional product principle"
+/>
+
+<Spacer size="small" />
+
+<TextBlock>
+  This fixture intentionally avoids real company claims, adoption metrics, or personal professional history. Its job is to prove the publishing contract from structured authoring to MDX, Astro components, and static output.
+</TextBlock>
