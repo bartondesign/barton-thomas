@@ -1,0 +1,27 @@
+---
+interface Props {
+  size?: 'body' | 'large';
+}
+
+const { size = 'body' } = Astro.props;
+---
+
+<section class:list={['text-block', `text-block--${size}`]}>
+  <div class:list={size === 'large' ? 'type-body-large' : undefined}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .text-block {
+    max-width: var(--layout-text-max);
+  }
+
+  .text-block :global(p + p) {
+    margin-top: var(--space-4);
+  }
+
+  .text-block--large {
+    color: var(--text-secondary);
+  }
+</style>

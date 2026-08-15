@@ -1,0 +1,68 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  caption?: string;
+  layout?: 'contained' | 'wide' | 'full';
+}
+
+const {
+  src,
+  alt = '',
+  caption,
+  layout = 'contained',
+} = Astro.props;
+---
+
+<figure class:list={['image-block', `image-block--${layout}`]}>
+  {src ? (
+    <img src={src} alt={alt} loading="lazy" />
+  ) : (
+    <div class="image-block__placeholder" role="img" aria-label={alt || 'Image placeholder'}>
+      <span class="type-label">Image</span>
+    </div>
+  )}
+  {caption && <figcaption class="type-meta">{caption}</figcaption>}
+</figure>
+
+<style>
+  .image-block {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .image-block--contained {
+    max-width: var(--layout-content-max);
+  }
+
+  .image-block--wide {
+    max-width: var(--layout-media-max);
+  }
+
+  .image-block--full {
+    width: calc(100vw - (var(--layout-page-gutter) * 2));
+    max-width: var(--layout-site-max);
+  }
+
+  .image-block img,
+  .image-block__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border-default);
+    border-radius: var(--shape-media);
+    background: var(--background-surface);
+    object-fit: cover;
+  }
+
+  .image-block__placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+  }
+
+  figcaption {
+    max-width: var(--layout-text-max);
+    color: var(--text-muted);
+  }
+</style>

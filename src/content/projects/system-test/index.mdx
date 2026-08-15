@@ -1,0 +1,92 @@
+---
+title: System Test Project
+company: Example Studio
+summary: A neutral project entry used to prove the manual Figma-to-MDX-to-Astro rendering contract.
+year: "2024"
+role: Publishing System Prototype
+disciplines:
+  - Content Modeling
+  - Design Tokens
+  - Static Rendering
+featured: true
+featuredOrder: 1
+theme: dark
+accent: "#E34234"
+---
+
+import ProjectHero from '../../../components/cms/ProjectHero.astro';
+import TextBlock from '../../../components/cms/TextBlock.astro';
+import ImageBlock from '../../../components/cms/ImageBlock.astro';
+import ImagePair from '../../../components/cms/ImagePair.astro';
+import Gallery from '../../../components/cms/Gallery.astro';
+import VideoBlock from '../../../components/cms/VideoBlock.astro';
+import QuoteBlock from '../../../components/cms/QuoteBlock.astro';
+import Spacer from '../../../components/cms/Spacer.astro';
+
+<ProjectHero
+  title={frontmatter.title}
+  company={frontmatter.company}
+  summary={frontmatter.summary}
+  year={frontmatter.year}
+  role={frontmatter.role}
+  disciplines={frontmatter.disciplines}
+/>
+
+<TextBlock size="large">
+  This temporary case study is generic by design. It exercises the publishing components without borrowing real portfolio content, employer names, dates, images, or project details.
+</TextBlock>
+
+<ImageBlock
+  layout="contained"
+  alt="Neutral contained image placeholder"
+  caption="Contained image block."
+/>
+
+<TextBlock>
+  The eventual publisher can translate semantic Figma components into these MDX primitives. Astro remains responsible for accessible markup, responsive layout, and production CSS.
+</TextBlock>
+
+<ImagePair
+  left={{ alt: 'Neutral left image placeholder', caption: 'First paired image.' }}
+  right={{ alt: 'Neutral right image placeholder', caption: 'Second paired image.' }}
+/>
+
+<Gallery
+  images={[
+    { alt: 'Neutral gallery item one', caption: 'Gallery item one.' },
+    { alt: 'Neutral gallery item two', caption: 'Gallery item two.' },
+    { alt: 'Neutral gallery item three', caption: 'Gallery item three.' },
+  ]}
+/>
+
+<VideoBlock
+  title="Neutral video specimen"
+  caption="Video block placeholder."
+/>
+
+<QuoteBlock
+  quote="Semantic content primitives keep the publishing contract clear while leaving production rendering to Astro."
+  cite="Generic system note"
+/>
+
+<Spacer size="small" />
+
+<ImageBlock
+  layout="wide"
+  alt="Neutral wide image placeholder"
+  caption="Wide image block."
+/>
+
+<Spacer size="medium" />
+
+<ImageBlock
+  layout="full"
+  alt="Neutral full image placeholder"
+  caption="Full-width image block."
+/>
+
+<Spacer size="large" />
+
+<TextBlock>
+  This final body block confirms the page can continue rendering ordinary MDX after the CMS component sequence.
+</TextBlock>

@@ -1,0 +1,56 @@
+---
+interface Props {
+  src?: string;
+  title?: string;
+  caption?: string;
+  poster?: string;
+}
+
+const {
+  src,
+  title = 'Video',
+  caption,
+  poster,
+} = Astro.props;
+---
+
+<figure class="video-block">
+  {src ? (
+    <video controls preload="metadata" poster={poster} aria-label={title}>
+      <source src={src} />
+    </video>
+  ) : (
+    <div class="video-block__placeholder" role="img" aria-label={`${title} placeholder`}>
+      <span class="type-label">Video</span>
+    </div>
+  )}
+  {caption && <figcaption class="type-meta">{caption}</figcaption>}
+</figure>
+
+<style>
+  .video-block {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--layout-media-max);
+    margin: 0;
+  }
+
+  video,
+  .video-block__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border-default);
+    border-radius: var(--shape-media);
+    background: var(--background-surface);
+  }
+
+  .video-block__placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+  }
+
+  figcaption {
+    color: var(--text-muted);
+  }
+</style>

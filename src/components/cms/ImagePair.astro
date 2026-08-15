@@ -1,0 +1,71 @@
+---
+interface ImageItem {
+  src?: string;
+  alt?: string;
+  caption?: string;
+}
+
+interface Props {
+  left?: ImageItem;
+  right?: ImageItem;
+}
+
+const { left = {}, right = {} } = Astro.props;
+const items = [left, right];
+---
+
+<section class="image-pair">
+  {items.map((item, index) => (
+    <figure>
+      {item.src ? (
+        <img src={item.src} alt={item.alt || ''} loading="lazy" />
+      ) : (
+        <div class="image-pair__placeholder" role="img" aria-label={item.alt || `Image ${index + 1} placeholder`}>
+          <span class="type-label">Image {index + 1}</span>
+        </div>
+      )}
+      {item.caption && <figcaption class="type-meta">{item.caption}</figcaption>}
+    </figure>
+  ))}
+</section>
+
+<style>
+  .image-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--layout-grid-gap);
+    max-width: var(--layout-media-max);
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  img,
+  .image-pair__placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border-default);
+    border-radius: var(--shape-media);
+    background: var(--background-surface);
+    object-fit: cover;
+  }
+
+  .image-pair__placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+  }
+
+  figcaption {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .image-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

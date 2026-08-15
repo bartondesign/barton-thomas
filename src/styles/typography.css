@@ -1,0 +1,57 @@
+body {
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.type-display {
+  font-family: var(--type-display-family);
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-leading);
+  letter-spacing: var(--type-display-tracking);
+}
+
+.type-heading-1 {
+  font-family: var(--type-heading-1-family);
+  font-size: var(--type-heading-1-size);
+  font-weight: var(--type-heading-1-weight);
+  line-height: var(--type-heading-1-leading);
+  letter-spacing: var(--type-heading-1-tracking);
+}
+
+.type-heading-2 {
+  font-family: var(--type-heading-2-family);
+  font-size: var(--type-heading-2-size);
+  font-weight: var(--type-heading-2-weight);
+  line-height: var(--type-heading-2-leading);
+  letter-spacing: var(--type-heading-2-tracking);
+}
+
+.type-body-large {
+  font-family: var(--type-body-large-family);
+  font-size: var(--type-body-large-size);
+  font-weight: var(--type-body-large-weight);
+  line-height: var(--type-body-large-leading);
+  letter-spacing: var(--type-body-large-tracking);
+}
+
+.type-meta,
+.type-label {
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-leading);
+  letter-spacing: var(--type-meta-tracking);
+}
+
+.type-meta {
+  font-family: var(--type-meta-family);
+  font-weight: var(--type-meta-weight);
+}
+
+.type-label {
+  font-family: var(--type-label-family);
+  font-weight: var(--type-label-weight);
+  text-transform: uppercase;
+}

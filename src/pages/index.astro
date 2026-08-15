@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = await getCollection('projects');
+const sortedProjects = projects.sort((a, b) => {
+  const aOrder = a.data.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+  const bOrder = b.data.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+  return aOrder - bOrder || a.data.title.localeCompare(b.data.title);
+});
+
+function projectPath(id: string) {
+  return `/work/${id.replace(/\/index$/, '')}/`;
+}
+---
+
+<BaseLayout title="Barton Thomas Portfolio" description="Temporary Barton portfolio scaffold.">
+  <section class="temporary-home">
+    <header class="temporary-home__header">
+      <p class="temporary-home__eyebrow type-label">Barton Thomas</p>
+      <h1 class="temporary-home__title type-display">Portfolio production scaffold</h1>
+      <p class="temporary-home__summary type-body-large">
+        Temporary Astro shell for Barton's personal portfolio. The custom homepage comes later;
+        this page only proves routing, content collections, MDX, and generic CMS rendering.
+      </p>
+    </header>
+
+    <ul class="temporary-home__list" aria-label="Available projects">
+      {sortedProjects.map((project) => (
+        <li class="temporary-home__item">
+          <a class="type-heading-2" href={projectPath(project.id)}>{project.data.title}</a>
+          <p>{project.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

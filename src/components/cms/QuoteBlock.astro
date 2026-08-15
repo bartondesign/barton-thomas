@@ -1,0 +1,34 @@
+---
+interface Props {
+  quote?: string;
+  cite?: string;
+}
+
+const { quote, cite } = Astro.props;
+---
+
+<figure class="quote-block">
+  <blockquote class="type-heading-2">
+    {quote ? <p>{quote}</p> : <slot />}
+  </blockquote>
+  {cite && <figcaption class="type-meta">{cite}</figcaption>}
+</figure>
+
+<style>
+  .quote-block {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--layout-text-max);
+    padding-left: var(--space-6);
+    margin: 0;
+    border-left: 3px solid var(--accent-default);
+  }
+
+  blockquote {
+    color: var(--text-primary);
+  }
+
+  figcaption {
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: 'small' | 'medium' | 'large';
+}
+
+const { size = 'medium' } = Astro.props;
+---
+
+<div class:list={['spacer', `spacer--${size}`]} aria-hidden="true"></div>
+
+<style>
+  .spacer--small {
+    height: var(--layout-section-sm);
+  }
+
+  .spacer--medium {
+    height: var(--layout-section-md);
+  }
+
+  .spacer--large {
+    height: var(--layout-section-lg);
+  }
+</style>
