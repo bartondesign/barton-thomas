@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font: 13px/1.4 system-ui, sans-serif;
+        color: #111;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 18px;
+      }
+      button {
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fff;
+      }
+      button.primary {
+        border-color: #111;
+        background: #111;
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0;
+      }
+      .label {
+        margin-top: 14px;
+        color: #666;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      pre,
+      ul {
+        margin: 6px 0 0;
+        padding: 8px;
+        border-radius: 6px;
+        background: #f5f5f5;
+        white-space: pre-wrap;
+      }
+      li {
+        margin-left: 16px;
+      }
+      .error { color: #b00020; }
+      .warn { color: #8a5a00; }
+    </style>
+  </head>
+  <body>
+    <h1>Portfolio Publisher</h1>
+    <div class="label">Connection</div>
+    <pre id="connection">Checking localhost writer...</pre>
+    <div class="label">Selected</div>
+    <pre id="selected">None</pre>
+    <div class="label">Target</div>
+    <pre id="target">Validate to preview target path.</pre>
+    <div class="row">
+      <button id="validate">Validate</button>
+      <button id="publish" class="primary" disabled>Publish</button>
+    </div>
+    <div class="label">Results</div>
+    <pre id="summary"></pre>
+    <div class="label">Generated Asset Filenames</div>
+    <ul id="assets"></ul>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      $('validate').onclick = () => parent.postMessage({ pluginMessage: { type: 'validate' } }, '*');
+      $('publish').onclick = () => parent.postMessage({ pluginMessage: { type: 'publish' } }, '*');
+
+      onmessage = (event) => {
+        const message = event.data.pluginMessage;
+        if (!message) return;
+        if (message.type === 'validation') {
+          $('connection').textContent = message.bridge.ok ? 'Connected to http://127.0.0.1:3847' : message.bridge.error;
+          $('selected').textContent = message.selected || 'None';
+          $('target').textContent = message.project ? `src/content/projects/${message.project.path}/` : 'No valid target';
+          $('publish').disabled = !message.project || message.errors.length > 0 || !message.bridge.ok;
+          $('summary').textContent = [
+            `${message.project?.sections?.length || 0} sections`,
+            `${message.assetFilenames.length} exportable assets`,
+            ...message.warnings.map((item) => `Warning: ${item}`),
+            ...message.errors.map((item) => `Error: ${item}`),
+          ].join('\n');
+          $('assets').innerHTML = message.assetFilenames.map((item) => `<li>${item}</li>`).join('');
+        }
+        if (message.type === 'published') {
+          $('summary').textContent = `Published ${message.published.mdxPath}\nMode restored: ${message.restoredMode}`;
+        }
+        if (message.type === 'error') {
+          $('summary').textContent = message.error;
+          $('summary').className = 'error';
+        }
+      };
+    </script>
+  </body>
+</html>

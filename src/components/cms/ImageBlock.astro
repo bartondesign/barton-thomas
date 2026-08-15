@@ -1,22 +1,41 @@
 ---
 interface Props {
   src?: string;
+  lightSrc?: string;
+  darkSrc?: string;
   alt?: string;
   caption?: string;
+  width?: 'contained' | 'wide' | 'full';
+  media?: 'center' | 'bottom' | 'full-bleed';
   layout?: 'contained' | 'wide' | 'full';
 }
 
 const {
   src,
+  lightSrc,
+  darkSrc,
   alt = '',
   caption,
+  width,
+  media = 'full-bleed',
   layout = 'contained',
 } = Astro.props;
+
+const resolvedWidth = width || layout;
+const hasThemedSources = lightSrc && darkSrc;
 ---
 
-<figure class:list={['image-block', `image-block--${layout}`]}>
-  {src ? (
-    <img src={src} alt={alt} loading="lazy" />
+<figure class:list={['image-block', `image-block--${resolvedWidth}`, `image-block--media-${media}`]}>
+  {(src || hasThemedSources) ? (
+    <div class="image-block__media">
+      {src && <img src={src} alt={alt} loading="lazy" />}
+      {hasThemedSources && (
+        <>
+          <img class="image-block__theme image-block__theme--light" src={lightSrc} alt={alt} loading="lazy" />
+          <img class="image-block__theme image-block__theme--dark" src={darkSrc} alt={alt} loading="lazy" />
+        </>
+      )}
+    </div>
   ) : (
     <div class="image-block__placeholder" role="img" aria-label={alt || 'Image placeholder'}>
       <span class="type-label">Image</span>
@@ -45,14 +64,59 @@ const {
     max-width: var(--layout-site-max);
   }
 
-  .image-block img,
+  .image-block__media,
   .image-block__placeholder {
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--border-default);
     border-radius: var(--shape-media);
     background: var(--background-surface);
+    overflow: hidden;
+  }
+
+  .image-block__media {
+    display: flex;
+    padding: var(--space-8);
+  }
+
+  .image-block--media-center .image-block__media {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-block--media-bottom .image-block__media {
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .image-block--media-full-bleed .image-block__media {
+    padding: 0;
+  }
+
+  .image-block img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .image-block--media-full-bleed img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+  }
+
+  .image-block__theme--dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .image-block__theme--light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .image-block__theme--dark {
+    display: block;
   }
 
   .image-block__placeholder {

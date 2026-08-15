@@ -1,6 +1,8 @@
 ---
 interface GalleryItem {
   src?: string;
+  lightSrc?: string;
+  darkSrc?: string;
   alt?: string;
   caption?: string;
 }
@@ -17,6 +19,11 @@ const { images = [{}, {}, {}] } = Astro.props;
     <figure>
       {image.src ? (
         <img src={image.src} alt={image.alt || ''} loading="lazy" />
+      ) : image.lightSrc && image.darkSrc ? (
+        <>
+          <img class="theme-image theme-image--light" src={image.lightSrc} alt={image.alt || ''} loading="lazy" />
+          <img class="theme-image theme-image--dark" src={image.darkSrc} alt={image.alt || ''} loading="lazy" />
+        </>
       ) : (
         <div class="gallery__placeholder" role="img" aria-label={image.alt || `Gallery image ${index + 1} placeholder`}>
           <span class="type-label">Gallery {index + 1}</span>
@@ -49,6 +56,18 @@ const { images = [{}, {}, {}] } = Astro.props;
     border-radius: var(--shape-media);
     background: var(--background-surface);
     object-fit: cover;
+  }
+
+  .theme-image--dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-image--light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-image--dark {
+    display: block;
   }
 
   .gallery__placeholder {

@@ -4,6 +4,8 @@ interface Props {
   title?: string;
   caption?: string;
   poster?: string;
+  lightPoster?: string;
+  darkPoster?: string;
 }
 
 const {
@@ -11,7 +13,11 @@ const {
   title = 'Video',
   caption,
   poster,
+  lightPoster,
+  darkPoster,
 } = Astro.props;
+
+const hasThemedPoster = lightPoster && darkPoster;
 ---
 
 <figure class="video-block">
@@ -19,6 +25,16 @@ const {
     <video controls preload="metadata" poster={poster} aria-label={title}>
       <source src={src} />
     </video>
+  ) : poster || hasThemedPoster ? (
+    <div class="video-block__poster" role="img" aria-label={title}>
+      {poster && <img src={poster} alt="" loading="lazy" />}
+      {hasThemedPoster && (
+        <>
+          <img class="theme-image theme-image--light" src={lightPoster} alt="" loading="lazy" />
+          <img class="theme-image theme-image--dark" src={darkPoster} alt="" loading="lazy" />
+        </>
+      )}
+    </div>
   ) : (
     <div class="video-block__placeholder" role="img" aria-label={`${title} placeholder`}>
       <span class="type-label">Video</span>
@@ -36,12 +52,36 @@ const {
   }
 
   video,
+  .video-block__poster,
   .video-block__placeholder {
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--border-default);
     border-radius: var(--shape-media);
     background: var(--background-surface);
+  }
+
+  .video-block__poster {
+    overflow: hidden;
+  }
+
+  .video-block__poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .theme-image--dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-image--light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-image--dark {
+    display: block;
   }
 
   .video-block__placeholder {

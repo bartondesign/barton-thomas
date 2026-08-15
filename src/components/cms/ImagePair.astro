@@ -1,6 +1,8 @@
 ---
 interface ImageItem {
   src?: string;
+  lightSrc?: string;
+  darkSrc?: string;
   alt?: string;
   caption?: string;
 }
@@ -19,6 +21,11 @@ const items = [left, right];
     <figure>
       {item.src ? (
         <img src={item.src} alt={item.alt || ''} loading="lazy" />
+      ) : item.lightSrc && item.darkSrc ? (
+        <>
+          <img class="theme-image theme-image--light" src={item.lightSrc} alt={item.alt || ''} loading="lazy" />
+          <img class="theme-image theme-image--dark" src={item.darkSrc} alt={item.alt || ''} loading="lazy" />
+        </>
       ) : (
         <div class="image-pair__placeholder" role="img" aria-label={item.alt || `Image ${index + 1} placeholder`}>
           <span class="type-label">Image {index + 1}</span>
@@ -51,6 +58,18 @@ const items = [left, right];
     border-radius: var(--shape-media);
     background: var(--background-surface);
     object-fit: cover;
+  }
+
+  .theme-image--dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-image--light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .theme-image--dark {
+    display: block;
   }
 
   .image-pair__placeholder {

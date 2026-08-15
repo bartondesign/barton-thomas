@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="section-block">
+  <h2 class="section-block__title">{title}</h2>
+  <div class="section-block__content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section-block {
+    display: grid;
+    gap: var(--space-8);
+    width: 100%;
+    padding-block: var(--layout-section-md);
+  }
+
+  .section-block__title {
+    max-width: var(--layout-text-max);
+    margin: 0;
+    font-family: var(--type-heading-2-family);
+    font-size: var(--type-heading-2-size);
+    font-weight: var(--type-heading-2-weight);
+    line-height: var(--type-heading-2-leading);
+    letter-spacing: var(--type-heading-2-tracking);
+  }
+
+  .section-block__content {
+    display: grid;
+    gap: var(--space-8);
+  }
+</style>

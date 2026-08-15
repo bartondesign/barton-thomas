@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "plugin:build": "node figma-plugin/build.mjs",
+    "plugin:watch": "node figma-plugin/build.mjs --watch",
+    "publisher:server": "node tools/publisher/server.mjs",
+    "publisher:test": "node --test shared/publishing/contract.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "latest",
