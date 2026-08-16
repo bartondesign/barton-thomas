@@ -8,6 +8,57 @@ export interface PublishAsset {
   base64: string;
 }
 
+export type AltState = 'informative' | 'decorative' | '';
+
+export interface AccessibilityContext {
+  projectTitle: string;
+  framePath: string;
+  sectionHeading: string;
+  caption: string;
+  nearbyBody: string;
+  imagePosition: string;
+  componentType: string;
+  filenameBase: string;
+}
+
+export interface AccessibilityItem {
+  id: string;
+  label: string;
+  contextLabel: string;
+  filenameBase: string;
+  node: SceneNode;
+  altNode?: TextNode;
+  altText: string;
+  altState: AltState;
+  hasAltTarget: boolean;
+  altTargetNodeId?: string;
+  decorative: boolean;
+  resolved: boolean;
+  errors: string[];
+  context: AccessibilityContext;
+}
+
+export interface AccessibilitySummaryItem extends Omit<AccessibilityItem, 'node' | 'altNode'> {}
+
+export interface AccessibilityReviewItem extends AccessibilitySummaryItem {
+  thumbnail?: string;
+}
+
+export interface AccessibilitySummary {
+  total: number;
+  withAlt: number;
+  decorative: number;
+  unresolved: number;
+}
+
+export interface ValidationIssue {
+  severity: 'INFO' | 'WARNING' | 'ERROR';
+  publishBlocking: boolean;
+  category: 'system' | 'structure' | 'metadata' | 'accessibility';
+  message: string;
+  fix: string;
+}
+
 export interface ProjectDocument {
   path: string;
   slug: string;
@@ -68,6 +119,9 @@ export interface ExportPlanItem {
 export interface ParseResult {
   project?: ProjectDocument;
   exportPlan: ExportPlanItem[];
+  accessibilityItems: AccessibilityItem[];
+  accessibilitySummary: AccessibilitySummary;
+  issues: ValidationIssue[];
   warnings: string[];
   errors: string[];
 }

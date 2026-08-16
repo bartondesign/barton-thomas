@@ -5,12 +5,12 @@
     <style>
       body {
         margin: 0;
-        padding: 16px;
+        padding: 14px;
         font: 13px/1.4 system-ui, sans-serif;
         color: #111;
       }
       h1 {
-        margin: 0 0 16px;
+        margin: 0 0 12px;
         font-size: 18px;
       }
       button {
@@ -19,40 +19,184 @@
         border: 1px solid #ccc;
         border-radius: 6px;
         background: #fff;
+        transition: background 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease, transform 80ms ease;
+      }
+      button:hover:not(:disabled) {
+        border-color: #777;
+        background: #f7f7f7;
+      }
+      button:active:not(:disabled),
+      button.is-active {
+        transform: translateY(1px) scale(0.99);
+        background: #eee;
+      }
+      button:focus-visible,
+      textarea:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #0a84ff;
+        outline-offset: 2px;
       }
       button.primary {
         border-color: #111;
         background: #111;
         color: #fff;
       }
+      button.primary:hover:not(:disabled) {
+        background: #333;
+      }
+      button.success {
+        border-color: #177245;
+        background: #177245;
+        color: #fff;
+      }
+      button.error {
+        border-color: #b00020;
+        background: #fff0f3;
+        color: #8a0018;
+      }
       button:disabled {
         opacity: 0.45;
+        cursor: not-allowed;
       }
-      .row {
-        display: flex;
-        gap: 8px;
-        margin: 16px 0;
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 74px;
+        padding: 8px;
+        border: 1px solid #d8d8d8;
+        border-radius: 6px;
+        font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+        resize: vertical;
+      }
+      textarea:disabled {
+        background: #f2f2f2;
+        color: #777;
       }
       .label {
-        margin-top: 14px;
+        margin-top: 10px;
         color: #666;
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
-      pre,
-      ul {
-        margin: 6px 0 0;
-        padding: 8px;
+      pre {
+        margin: 4px 0 0;
+        padding: 7px 8px;
         border-radius: 6px;
         background: #f5f5f5;
         white-space: pre-wrap;
       }
-      li {
-        margin-left: 16px;
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
       }
-      .error { color: #b00020; }
-      .warn { color: #8a5a00; }
+      .advisory {
+        margin: 8px 0 2px;
+        padding: 8px;
+        border: 1px solid #e0b46a;
+        border-radius: 8px;
+        background: #fff8e8;
+      }
+      .advisory__title {
+        font-weight: 650;
+      }
+      details {
+        margin-top: 6px;
+      }
+      details div {
+        margin-top: 6px;
+      }
+      .operation {
+        min-height: 18px;
+        margin: 4px 0;
+        color: #555;
+      }
+      .operation.error {
+        color: #b00020;
+      }
+      .operation.success-text {
+        color: #177245;
+      }
+      .section-title {
+        margin: 18px 0 4px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .hint,
+      .card__meta {
+        color: #555;
+      }
+      .hint {
+        margin-top: 5px;
+        font-size: 11px;
+      }
+      .cards {
+        display: grid;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fafafa;
+      }
+      .card img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #eee;
+      }
+      .card__body {
+        min-width: 0;
+      }
+      .card__title {
+        font-weight: 650;
+      }
+      .card__meta {
+        margin: 2px 0 8px;
+        font-size: 11px;
+      }
+      .decorative {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .error {
+        color: #b00020;
+      }
+      .warn {
+        color: #8a5a00;
+      }
+      .success-text {
+        color: #177245;
+      }
+      .review-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 0 10px;
+        border-radius: 6px;
+        background: #eaf7ef;
+        color: #126b3a;
+        font-weight: 600;
+      }
+      .review-status svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+      }
+      .hidden {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -62,42 +206,345 @@
     <div class="label">Selected</div>
     <pre id="selected">None</pre>
     <div class="label">Target</div>
-    <pre id="target">Validate to preview target path.</pre>
+    <pre id="target">Waiting for selection...</pre>
     <div class="row">
-      <button id="validate">Validate</button>
+      <button id="review" disabled>Review accessibility</button>
+      <span id="review-status" class="review-status hidden" role="status" aria-live="polite">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+        <span>Accessibility reviewed</span>
+      </span>
       <button id="publish" class="primary" disabled>Publish</button>
     </div>
-    <div class="label">Results</div>
-    <pre id="summary"></pre>
-    <div class="label">Generated Asset Filenames</div>
-    <ul id="assets"></ul>
+    <div id="operation" class="operation"></div>
+    <div id="advisory" class="advisory hidden"></div>
+
+    <section id="accessibility">
+      <div class="section-title">Accessibility</div>
+      <div id="accessibility-summary" class="hint">Checking images...</div>
+      <div id="accessibility-cards" class="cards"></div>
+      <div class="row">
+        <button id="confirm-review">Confirm changes</button>
+      </div>
+      <div id="confirm-note" class="hint"></div>
+    </section>
+
     <script>
       const $ = (id) => document.getElementById(id);
-      $('validate').onclick = () => parent.postMessage({ pluginMessage: { type: 'validate' } }, '*');
-      $('publish').onclick = () => parent.postMessage({ pluginMessage: { type: 'publish' } }, '*');
+      const escapeHtml = (value) => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      let publishBusy = false;
+      let lastCanPublish = false;
+      let lastAccessibility = { total: 0, withAlt: 0, decorative: 0, unresolved: 0 };
+      let lastIssues = [];
+      let draftStore = {};
+      let currentProjectKey = '';
+      let accessibilityReviewState = 'needs-review';
+      let accessibilitySignature = '';
+      let activeApplyId = '';
+
+      function scrollToElement(element) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        element.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      function scrollToTop() {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+
+      function setOperation(message = '', state = '') {
+        $('operation').textContent = message;
+        $('operation').className = `operation ${state}`;
+      }
+
+      function setButtonState(button, state, label) {
+        button.classList.remove('success', 'error');
+        if (state) button.classList.add(state);
+        if (label) button.textContent = label;
+      }
+
+      function syncTopActions() {
+        const reviewComplete = accessibilityReviewState === 'review-complete';
+        $('review').textContent = lastAccessibility.total ? `Review accessibility · ${lastAccessibility.total}` : 'Review accessibility';
+        $('review').classList.toggle('hidden', reviewComplete);
+        $('review-status').classList.toggle('hidden', !reviewComplete);
+        $('review').disabled = reviewComplete || lastAccessibility.total === 0;
+        $('publish').disabled = publishBusy || !lastCanPublish;
+      }
+
+      function accessibilitySummaryText() {
+        if (!lastAccessibility.total) return 'No exportable images found.';
+        if (lastAccessibility.unresolved === 0) {
+          return `${lastAccessibility.total} images reviewed · ${lastAccessibility.withAlt} with alt text · ${lastAccessibility.decorative} decorative`;
+        }
+        return `${lastAccessibility.unresolved} of ${lastAccessibility.total} images need review`;
+      }
+
+      function advisoryIssues(issues) {
+        return (issues || []).filter((issue) => issue.category !== 'accessibility');
+      }
+
+      function renderAdvisory() {
+        const issues = advisoryIssues(lastIssues);
+        if (!issues.length) {
+          $('advisory').classList.add('hidden');
+          $('advisory').innerHTML = '';
+          return;
+        }
+        const title = `${issues.length} page setup ${issues.length === 1 ? 'issue' : 'issues'}`;
+        const body = issues.map((issue) => `<div>${escapeHtml(issue.message)}<br><span class="hint">${escapeHtml(issue.fix || '')}</span></div>`).join('');
+        $('advisory').classList.remove('hidden');
+        $('advisory').innerHTML = issues.length > 2
+          ? `<div class="advisory__title">${title}</div><details><summary>Show fixes</summary>${body}</details>`
+          : `<div class="advisory__title">${title}</div>${body}`;
+      }
+
+      function signatureFor(items) {
+        return (items || []).map((item) => [
+          item.id,
+          item.altTargetNodeId || '',
+          item.altText || '',
+          item.decorative ? 'decorative' : 'informative',
+          item.hasAltTarget ? 'target' : 'missing-target',
+        ].join(':')).join('|');
+      }
+
+      function updateDraft(id, patch) {
+        draftStore[id] = {
+          ...(draftStore[id] || {}),
+          ...patch,
+          dirty: true,
+          saveStatus: 'idle',
+          error: '',
+        };
+      }
+
+      function markDraftSaved(id, altText, decorative) {
+        draftStore[id] = {
+          draftAlt: altText || '',
+          decorativeDraft: Boolean(decorative),
+          dirty: false,
+          saveStatus: 'saved',
+          error: '',
+        };
+      }
+
+      function markDraftError(id, error) {
+        draftStore[id] = {
+          ...(draftStore[id] || {}),
+          dirty: true,
+          saveStatus: 'error',
+          error,
+        };
+      }
+
+      function cardState(item) {
+        const draft = draftStore[item.id] || {};
+        const dirty = Boolean(draft.dirty);
+        const saveStatus = draft.saveStatus || 'idle';
+        return {
+          dirty,
+          saveStatus,
+          draftAlt: dirty || saveStatus === 'saved' ? draft.draftAlt || '' : item.altText || '',
+          decorative: dirty || saveStatus === 'saved' ? Boolean(draft.decorativeDraft) : Boolean(item.decorative),
+          error: draft.error || '',
+        };
+      }
+
+      function syncDecorative(card, checked) {
+        const textarea = card.querySelector('[data-alt-text]');
+        textarea.disabled = checked;
+        if (checked) textarea.value = '';
+        card.querySelector('[data-decorative-note]').classList.toggle('hidden', !checked);
+      }
+
+      function renderAccessibilityCards(items) {
+        $('accessibility-summary').textContent = accessibilitySummaryText();
+        $('confirm-review').disabled = !items.length;
+        $('accessibility-cards').innerHTML = (items || []).map((item) => {
+          const state = cardState(item);
+          const savedText = state.saveStatus === 'saved'
+            ? '<span class="success-text">Saved</span>'
+            : state.saveStatus === 'error'
+              ? `<span class="warn">Not saved. Your text has been preserved. ${escapeHtml(state.error)}</span>`
+              : state.dirty ? '<span class="warn">Unsaved</span>' : '';
+          const status = state.decorative ? 'Decorative' : item.resolved ? 'Alt text present' : 'Needs review';
+          return `<div class="card" data-id="${escapeHtml(item.id)}">
+            <img alt="" src="${escapeHtml(item.thumbnail || '')}" />
+            <div class="card__body">
+              <div class="card__title">${escapeHtml(item.contextLabel)}</div>
+              <div class="card__meta">${escapeHtml(item.context.componentType)} · ${escapeHtml(status)}</div>
+              <div class="hint">Alt text</div>
+              <textarea data-alt-text placeholder="Describe the purpose of this image..." ${state.decorative ? 'disabled' : ''}>${escapeHtml(state.decorative ? '' : state.draftAlt)}</textarea>
+              <label class="decorative">
+                <input type="checkbox" data-decorative ${state.decorative ? 'checked' : ''} />
+                Decorative
+              </label>
+              <div data-decorative-note class="hint ${state.decorative ? '' : 'hidden'}">Decorative images intentionally publish with alt="".</div>
+              <div class="row">
+                <button data-apply>${state.saveStatus === 'error' ? 'Retry' : 'Apply'}</button>
+                <span data-card-status class="hint">${savedText}</span>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function focusedInAccessibility() {
+        return Boolean(document.activeElement?.closest?.('#accessibility-cards'));
+      }
+
+      function applyValidationMessage(message) {
+        $('connection').textContent = message.bridge.ok ? 'Connected to http://localhost:3847' : message.bridge.error;
+        $('selected').textContent = message.selected || 'None';
+        $('target').textContent = message.project ? `src/content/projects/${message.project.path}/` : 'No valid target';
+        const nextProjectKey = message.project?.source?.frameId || message.selected || '';
+        if (currentProjectKey && nextProjectKey && currentProjectKey !== nextProjectKey) {
+          draftStore = {};
+          accessibilityReviewState = 'needs-review';
+          accessibilitySignature = '';
+        }
+        currentProjectKey = nextProjectKey;
+        lastAccessibility = message.accessibilitySummary || lastAccessibility;
+        lastIssues = message.issues || [];
+        lastCanPublish = Boolean(message.project && message.bridge.ok && (message.publishBlockingIssues || []).length === 0);
+
+        const nextSignature = signatureFor(message.accessibilityReviewItems || []);
+        if (accessibilitySignature && nextSignature && nextSignature !== accessibilitySignature && accessibilityReviewState === 'review-complete') {
+          accessibilityReviewState = 'needs-review';
+        }
+        accessibilitySignature = nextSignature;
+
+        syncTopActions();
+        renderAdvisory();
+        if (!focusedInAccessibility() || !$('accessibility-cards').children.length) {
+          renderAccessibilityCards(message.accessibilityReviewItems || []);
+        } else {
+          $('accessibility-summary').textContent = accessibilitySummaryText();
+        }
+      }
+
+      $('review').onclick = () => {
+        accessibilityReviewState = 'reviewing';
+        syncTopActions();
+        scrollToElement($('accessibility'));
+      };
+
+      $('confirm-review').onclick = () => {
+        const unsaved = Object.values(draftStore).filter((draft) => draft?.dirty).length;
+        $('confirm-note').textContent = unsaved ? `${unsaved} accessibility edits are still unsaved.` : '';
+        accessibilityReviewState = 'review-complete';
+        syncTopActions();
+        parent.postMessage({ pluginMessage: { type: 'confirm-review' } }, '*');
+        scrollToTop();
+      };
+
+      $('publish').onclick = () => {
+        if (publishBusy || !lastCanPublish) return;
+        publishBusy = true;
+        setButtonState($('publish'), null, 'Publishing...');
+        syncTopActions();
+        setOperation('Publishing...');
+        parent.postMessage({ pluginMessage: { type: 'publish' } }, '*');
+      };
+
+      $('accessibility-cards').onchange = (event) => {
+        const checkbox = event.target.closest('[data-decorative]');
+        if (!checkbox) return;
+        const card = checkbox.closest('.card');
+        updateDraft(card.dataset.id, {
+          decorativeDraft: checkbox.checked,
+          draftAlt: checkbox.checked ? '' : card.querySelector('[data-alt-text]').value,
+        });
+        syncDecorative(card, checkbox.checked);
+        card.querySelector('[data-card-status]').textContent = 'Unsaved';
+      };
+
+      $('accessibility-cards').oninput = (event) => {
+        const textarea = event.target.closest('[data-alt-text]');
+        if (!textarea) return;
+        const card = textarea.closest('.card');
+        updateDraft(card.dataset.id, {
+          draftAlt: textarea.value,
+          decorativeDraft: card.querySelector('[data-decorative]').checked,
+        });
+        card.querySelector('[data-card-status]').textContent = 'Unsaved';
+        card.querySelector('[data-card-status]').className = 'hint warn';
+      };
+
+      $('accessibility-cards').onclick = (event) => {
+        const button = event.target.closest('[data-apply]');
+        if (!button) return;
+        const card = button.closest('.card');
+        const id = card?.dataset.id;
+        if (!id) return;
+        const decorative = card.querySelector('[data-decorative]').checked;
+        const altText = card.querySelector('[data-alt-text]').value;
+        updateDraft(id, { draftAlt: altText, decorativeDraft: decorative, saveStatus: 'saving' });
+        activeApplyId = id;
+        setButtonState(button, null, 'Applying...');
+        card.querySelector('[data-card-status]').textContent = 'Saving...';
+        parent.postMessage({ pluginMessage: { type: 'apply-accessibility', id, decorative, altText } }, '*');
+      };
 
       onmessage = (event) => {
         const message = event.data.pluginMessage;
         if (!message) return;
+        if (message.type === 'status') {
+          if (message.operation === 'publish') setOperation(message.message, message.state === 'error' ? 'error' : '');
+          return;
+        }
         if (message.type === 'validation') {
-          $('connection').textContent = message.bridge.ok ? 'Connected to http://127.0.0.1:3847' : message.bridge.error;
-          $('selected').textContent = message.selected || 'None';
-          $('target').textContent = message.project ? `src/content/projects/${message.project.path}/` : 'No valid target';
-          $('publish').disabled = !message.project || message.errors.length > 0 || !message.bridge.ok;
-          $('summary').textContent = [
-            `${message.project?.sections?.length || 0} sections`,
-            `${message.assetFilenames.length} exportable assets`,
-            ...message.warnings.map((item) => `Warning: ${item}`),
-            ...message.errors.map((item) => `Error: ${item}`),
-          ].join('\n');
-          $('assets').innerHTML = message.assetFilenames.map((item) => `<li>${item}</li>`).join('');
+          applyValidationMessage(message);
+          return;
+        }
+        if (message.type === 'accessibility-saved') {
+          markDraftSaved(message.id, message.altText || '', Boolean(message.decorative));
+          accessibilityReviewState = accessibilityReviewState === 'review-complete' ? 'needs-review' : accessibilityReviewState;
+          const card = document.querySelector(`[data-id="${CSS.escape(message.id)}"]`);
+          if (card) {
+            setButtonState(card.querySelector('[data-apply]'), 'success', 'Saved');
+            card.querySelector('[data-card-status]').textContent = 'Saved';
+            card.querySelector('[data-card-status]').className = 'hint success-text';
+          }
+          syncTopActions();
+          return;
         }
         if (message.type === 'published') {
-          $('summary').textContent = `Published ${message.published.mdxPath}\nMode restored: ${message.restoredMode}`;
+          publishBusy = false;
+          setButtonState($('publish'), 'success', 'Published');
+          setOperation(`Published ${message.published.mdxPath}`, 'success-text');
+          syncTopActions();
+          setTimeout(() => setButtonState($('publish'), null, 'Publish'), 1400);
+          return;
         }
         if (message.type === 'error') {
-          $('summary').textContent = message.error;
-          $('summary').className = 'error';
+          if (activeApplyId) {
+            markDraftError(activeApplyId, message.error);
+            const card = document.querySelector(`[data-id="${CSS.escape(activeApplyId)}"]`);
+            if (card) {
+              setButtonState(card.querySelector('[data-apply]'), 'error', 'Retry');
+              card.querySelector('[data-card-status]').textContent = `Not saved. Your text has been preserved. ${message.error}`;
+              card.querySelector('[data-card-status]').className = 'hint warn';
+            }
+            activeApplyId = '';
+          } else {
+            publishBusy = false;
+            setButtonState($('publish'), 'error', 'Publish');
+            setOperation(message.error, 'error');
+          }
+          syncTopActions();
+          return;
+        }
+        if (message.type === 'ready') {
+          publishBusy = false;
+          syncTopActions();
         }
       };
     </script>

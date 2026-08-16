@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-08-15T22:23:20.328Z",
+  "generatedAt": "2026-08-16T12:21:10.027Z",
   "source": {
     "frameId": "53:223",
     "frameName": "Demo / Northstar"
@@ -9,15 +9,13 @@
   "generatedFiles": [
     "index.mdx",
     ".portfolio-publish.json",
-    "assets/northstar-the-journey-north-01.png",
+    "assets/northstar-the-long-journey-north-01.png",
     "assets/northstar-urban-setting-01.png",
     "assets/northstar-urban-setting-02.png",
     "assets/northstar-urban-setting-03.png",
     "assets/northstar-trip-planning-01.png",
     "assets/northstar-trip-planning-02.png",
     "assets/northstar-trip-planning-03.png",
-    "assets/northstar-trip-planning-04_light.png",
-    "assets/northstar-trip-planning-04_dark.png",
     "assets/northstar-live-status-01_light.png",
     "assets/northstar-live-status-01_dark.png"
   ]

@@ -69,6 +69,22 @@ Exportable visual Slots are universally named:
 
 Designers do not maintain filenames in layer names. Publisher V0 exports Slot contents only; surrounding media containers are presentation and are recreated responsively by Astro/CSS.
 
+## Visual Accessibility
+
+Each semantic exportable visual has one accessibility treatment stored on the semantic export/media node. Informative visuals publish the stored plain-text alt value. Intentionally decorative visuals publish an empty alt value.
+
+```text
+portfolioAltText = An old city street somewhere in Europe.
+portfolioAltState = informative
+
+or
+
+portfolioAltText =
+portfolioAltState = decorative
+```
+
+Existing `#alt` text fields remain a compatibility source and may be mirrored when writable, but designers should not need to type layer tags, filenames, metadata syntax, or special formatting into the plugin editor. Themed Light/Dark exports share one accessibility treatment.
+
 ## Automatic Filenames
 
 Filenames are generated from the current hierarchy and visual order:

@@ -4,6 +4,9 @@ import {
   assertSafeProjectPath,
   deriveAssetFilename,
   deriveProjectPath,
+  normalizeAssetMode,
+  normalizeMedia,
+  normalizeWidth,
   parseFramePath,
   slugify,
 } from './contract.mjs';
@@ -48,4 +51,11 @@ test('path traversal is rejected', () => {
   assert.throws(() => assertSafeProjectPath('../outside'), /Unsafe|relative/);
   assert.throws(() => assertSafeProjectPath('/tmp/outside'), /relative/);
   assert.throws(() => assertSafeProjectPath('demo/../outside'), /Unsafe/);
+});
+
+test('media property values are validated', () => {
+  assert.equal(normalizeWidth('Wide'), 'wide');
+  assert.equal(normalizeMedia('Full Bleed'), 'full-bleed');
+  assert.equal(normalizeAssetMode('Themed'), 'Themed');
+  assert.throws(() => normalizeAssetMode('Whatever'), /Invalid Asset Mode/);
 });

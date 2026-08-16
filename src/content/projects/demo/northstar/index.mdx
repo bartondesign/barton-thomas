@@ -23,17 +23,15 @@ import Gallery from '../../../../components/cms/Gallery.astro';
 import VideoBlock from '../../../../components/cms/VideoBlock.astro';
 import QuoteBlock from '../../../../components/cms/QuoteBlock.astro';
 import Spacer from '../../../../components/cms/Spacer.astro';
-import asset1 from './assets/northstar-the-journey-north-01.png?url';
+import asset1 from './assets/northstar-the-long-journey-north-01.png?url';
 import asset2 from './assets/northstar-urban-setting-01.png?url';
 import asset3 from './assets/northstar-urban-setting-02.png?url';
 import asset4 from './assets/northstar-urban-setting-03.png?url';
 import asset5 from './assets/northstar-trip-planning-01.png?url';
 import asset6 from './assets/northstar-trip-planning-02.png?url';
 import asset7 from './assets/northstar-trip-planning-03.png?url';
-import asset8 from './assets/northstar-trip-planning-04_light.png?url';
-import asset9 from './assets/northstar-trip-planning-04_dark.png?url';
-import asset10 from './assets/northstar-live-status-01_light.png?url';
-import asset11 from './assets/northstar-live-status-01_dark.png?url';
+import asset8 from './assets/northstar-live-status-01_light.png?url';
+import asset9 from './assets/northstar-live-status-01_dark.png?url';
 
 <ProjectHero
   title={frontmatter.title}
@@ -44,12 +42,12 @@ import asset11 from './assets/northstar-live-status-01_dark.png?url';
   disciplines={frontmatter.disciplines}
 />
 
-<SectionBlock title="The Journey north">
+<SectionBlock title="The long journey north">
 <TextBlock size="large">
 Northstar helps riders understand where they are, what is changing, and what to do next without turning the trip into a puzzle.
 </TextBlock>
 
-<ImageBlock width="full" media="full-bleed" src={asset1} alt="" />
+<ImageBlock width="full" media="full-bleed" src={asset1} alt="An old city street somewhere in Europe" />
 </SectionBlock>
 
 <SectionBlock title="Urban setting">
@@ -57,11 +55,11 @@ Northstar helps riders understand where they are, what is changing, and what to 
 The system uses city-scale context to connect route decisions with the surrounding street network.
 </TextBlock>
 
-<ImageBlock width="wide" media="full-bleed" src={asset2} alt="" />
+<ImageBlock width="wide" media="full-bleed" src={asset2} alt="A person crossing the street, with train rails next to a busy sidewalk." />
 
 <ImagePair
-  left={{ alt: "", src: asset3 }}
-  right={{ alt: "", src: asset4 }}
+  left={{ alt: "A bus stopped near a cafe to pick up travelers.", src: asset3 }}
+  right={{ alt: "A city train turning a corner in an old European city.", src: asset4 }}
 />
 </SectionBlock>
 
@@ -70,15 +68,13 @@ The system uses city-scale context to connect route decisions with the surroundi
 Planning surfaces compare timing, transfers, and route confidence without asking riders to decode agency language.
 </TextBlock>
 
-<Gallery images={[{ alt: "", src: asset5 }, { alt: "", src: asset6 }, { alt: "", src: asset7 }]} />
-
-<ImageBlock width="wide" media="full-bleed" lightSrc={asset8} darkSrc={asset9} alt="" />
+<Gallery images={[{ alt: "A city bus traveling at night, interior lights warmly glowing against the dark city backdrop.", src: asset5 }, { alt: "An old city street somewhere in Europe", src: asset6 }, { alt: "A person crossing the street, with train rails next to a busy sidewalk.", src: asset7 }]} />
 </SectionBlock>
 
 <SectionBlock title="Live Status">
 <QuoteBlock quote="The best status message is the one that makes the next step obvious." cite="Northstar principle" />
 
-<VideoBlock title="Optional video caption." lightPoster={asset10} darkPoster={asset11} />
+<VideoBlock title="Optional video caption." lightPoster={asset8} darkPoster={asset9} />
 </SectionBlock>
 
 <SectionBlock title="System Patterns">
